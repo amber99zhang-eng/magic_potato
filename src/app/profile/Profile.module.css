@@ -1,0 +1,317 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  height: 100%; /* Changed from 100vh to ensure it fits the PhoneFrame interior */
+  background: #000;
+  color: #fff;
+  position: relative;
+  overflow: hidden;
+}
+
+.profileHeader {
+  position: relative;
+  height: 226px; /* Restored more height to avoid menu overlap */
+  width: 100%;
+}
+
+.bgImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.7);
+}
+
+.headerOverlay {
+  position: absolute;
+  top: 90px;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(to bottom, transparent 30%, rgba(0,0,0,0.8) 100%);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+
+.topActions {
+  position: absolute;
+  top: 44px;
+  left: 16px;
+  right: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.iconBtn {
+  background: rgba(0,0,0,0.3);
+  border: none;
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+}
+
+.editBtn {
+  background: rgba(255,255,255,0.15);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 20px;
+  padding: 4px 12px;
+  font-size: 12px;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.userInfoArea {
+  display: flex;
+  flex-direction: column;
+  gap: 16px; /* Increased to breathe between row and stats */
+}
+
+.mainInfoRow {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 16px;
+}
+
+.textInfoColumn {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.avatarContainer {
+  width: 72px; /* Slightly smaller for row layout */
+  height: 72px;
+  border-radius: 50%;
+  border: 1.5px solid #fff;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.avatar {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.username {
+  font-size: 18px; /* Slightly refined for row layout */
+  font-weight: 600;
+  text-align: left;
+}
+
+.idInfo {
+  font-size: 11px;
+  color: rgba(255,255,255,0.7);
+  display: flex;
+  flex-direction: column; /* Stack ID and IP */
+  gap: 2px;
+  text-align: left;
+}
+
+.statsRow {
+  display: flex;
+  gap: 24px;
+  margin-top: 4px;
+}
+
+.statItem {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.statValue {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.statLabel {
+  font-size: 12px;
+  color: rgba(255,255,255,0.6);
+}
+
+.bioSection {
+  padding: 4px 16px; /* Reduced from 8px */
+  font-size: 12px; /* Slightly smaller for density */
+  line-height: 1.4;
+  color: rgba(255,255,255,0.8);
+  display: -webkit-box;
+  -webkit-line-clamp: 2; /* Truncate after 2 lines as requested */
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tagRow {
+  display: flex;
+  gap: 8px;
+  padding: 0 16px;
+  margin-bottom: 4px; /* Reduced from 8px */
+}
+
+.tag {
+  background: rgba(255,255,255,0.1);
+  border-radius: 12px;
+  padding: 2px 8px;
+  font-size: 11px;
+}
+
+/* Service Cards */
+.serviceGrid {
+  display: flex;
+  gap: 10px;
+  padding: 0 16px 8px; /* Reduced from 16px bottom */
+}
+
+.serviceCard {
+  flex: 1;
+  background: rgba(30,30,30,0.6);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 12px;
+  padding: 8px; /* Reduced from 12px */
+  display: flex;
+  flex-direction: column;
+  gap: 2px; /* Reduced from 4px */
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.serviceCard:active {
+  transform: scale(0.96);
+}
+
+.magicPotatoCard {
+  border: 1px solid rgba(167, 139, 250, 0.4);
+  background: linear-gradient(135deg, rgba(167, 139, 250, 0.1) 0%, rgba(30, 30, 30, 0.6) 100%);
+  box-shadow: 0 4px 15px rgba(167, 139, 250, 0.15);
+}
+
+.serviceIcon {
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+}
+
+.serviceTitle {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.serviceSub {
+  font-size: 10px;
+  color: rgba(255,255,255,0.5);
+}
+
+/* Tabs */
+.tabsContainer {
+  background: #111;
+  border-top: 1px solid rgba(255,255,255,0.05);
+  padding: 0 16px;
+  display: flex;
+  gap: 24px;
+}
+
+.tab {
+  padding: 12px 0;
+  font-size: 14px;
+  color: rgba(255,255,255,0.5);
+  position: relative;
+}
+
+.tabActive {
+  color: #fff;
+  font-weight: 600;
+}
+
+.tabIndicator {
+  position: absolute;
+  bottom: 8px;
+  left: 20%;
+  right: 20%;
+  height: 2px;
+  background: #ff2442;
+  border-radius: 1px;
+}
+
+/* Content Area */
+.contentArea {
+  flex: 1;
+  overflow-y: auto;
+  background: #000;
+  padding-bottom: 0; /* Minimized padding */
+}
+
+.emptyState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 20px; /* Significantly compressed middle space */
+  gap: 12px;
+  color: rgba(255,255,255,0.3);
+}
+
+/* Bottom Nav Bar - synchronized with XHSHome */
+.bottomNav {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  height: 48px; /* Slightly reduced */
+  background: #000;
+  border-top: 0.5px solid rgba(255,255,255,0.1);
+  flex-shrink: 0;
+  padding: 0 8px;
+  padding-bottom: env(safe-area-inset-bottom, 0);
+}
+
+.navItem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px 12px;
+}
+
+.navText {
+  font-size: 16px;
+  color: #999;
+  font-weight: 500;
+}
+
+.navTextActive {
+  font-size: 16px;
+  color: #fff;
+  font-weight: 700;
+}
+
+.btnPlus {
+  width: 48px;
+  height: 32px;
+  background: #ff2442;
+  border-radius: 12px;
+  color: #fff;
+  font-size: 24px;
+  font-weight: 300;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 8px rgba(255, 36, 66, 0.3);
+}
+

@@ -1,0 +1,148 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: var(--xhs-bg);
+}
+
+/* Top Navigation — Dark Theme */
+.topNav {
+  display: flex;
+  align-items: center;
+  padding: 8px 12px;
+  background: var(--xhs-bg);
+  flex-shrink: 0;
+}
+
+.navIconBtn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  flex-shrink: 0;
+}
+
+.tabs {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  gap: 20px;
+}
+
+.tab {
+  background: none;
+  border: none;
+  font-size: 15px;
+  color: var(--xhs-text-muted);
+  cursor: pointer;
+  padding: 4px 0;
+  position: relative;
+  font-weight: 400;
+  transition: color 0.2s;
+}
+
+.tabActive {
+  color: var(--xhs-text-primary);
+  font-weight: 700;
+  font-size: 17px;
+}
+
+.tabIndicator {
+  position: absolute;
+  bottom: -2px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 20px;
+  height: 3px;
+  background: var(--xhs-red);
+  border-radius: 2px;
+}
+
+/* Feed */
+.feed {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  display: flex;
+  gap: 6px;
+  padding: 8px 6px;
+  -webkit-overflow-scrolling: touch;
+}
+
+.column {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* Bottom Tab Bar — Dark Theme */
+.bottomBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  height: 52px;
+  background: var(--xhs-bg);
+  border-top: 0.5px solid var(--xhs-border);
+  flex-shrink: 0;
+  padding: 0 8px;
+  padding-bottom: env(safe-area-inset-bottom, 0);
+}
+
+.bottomTab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px 12px;
+}
+
+.tabText {
+  font-size: 16px;
+  color: var(--xhs-text-dim);
+  font-weight: 500;
+}
+
+.tabTextActive {
+  font-size: 16px;
+  color: var(--xhs-text-primary);
+  font-weight: 700;
+}
+
+.bottomTabCenter {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+}
+
+.addButton {
+  width: 48px;
+  height: 32px;
+  background: var(--xhs-red);
+  border-radius: 12px;
+  color: #fff;
+  font-size: 24px;
+  font-weight: 300;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 8px rgba(255, 36, 66, 0.3);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.addButton:active {
+  transform: scale(0.95);
+}

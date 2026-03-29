@@ -1,0 +1,50 @@
+.interactionBar {
+  display: flex;
+  align-items: center;
+  padding: 8px 12px;
+  gap: 6px;
+  border-top: 0.5px solid var(--xhs-border);
+  flex-shrink: 0;
+  background: var(--xhs-bg);
+  padding-bottom: max(8px, env(safe-area-inset-bottom, 0));
+}
+
+.commentInput {
+  flex: 1;
+  height: 32px;
+  border-radius: 16px;
+  border: none;
+  background: var(--xhs-surface);
+  padding: 0 14px;
+  font-size: 13px;
+  color: var(--xhs-text-muted);
+  display: flex;
+  align-items: center;
+  min-width: 80px;
+  overflow: hidden;
+}
+
+.commentPlaceholder {
+  flex: 1;
+  min-width: 0;
+  font-size: 13px;
+  color: var(--xhs-text-dim);
+  line-height: 32px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.statBtn {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--xhs-text-primary);
+  font-size: 14px;
+  padding: 4px 6px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}

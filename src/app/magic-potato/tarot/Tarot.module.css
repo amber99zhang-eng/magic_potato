@@ -1,0 +1,427 @@
+.pageContainer {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background: url('/magic_forest_bg.png') center/cover no-repeat;
+  color: var(--xhs-text-primary);
+  overflow: hidden;
+  position: relative;
+}
+
+.pageContainer::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.3);
+  z-index: 0;
+  pointer-events: none;
+}
+
+.pageContainer > * {
+  z-index: 1;
+  position: relative;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px;
+  background: transparent;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.title {
+  font-size: 18px;
+  font-weight: 600;
+  text-align: center;
+  flex: 1;
+}
+
+.backBtn {
+  background: none;
+  border: none;
+  color: var(--xhs-text-primary);
+  cursor: pointer;
+  padding: 4px;
+}
+
+.content {
+  flex: 1;
+  padding: 24px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 30px;
+}
+
+.instructions {
+  text-align: center;
+  color: #fff;
+  font-size: 15px;
+  line-height: 1.5;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+  margin-bottom: 30px;
+  background: rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(12px);
+  padding: 14px 24px;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  max-width: 90%;
+  animation: fadeIn 0.8s ease-out;
+  font-weight: 500;
+  z-index: 10;
+}
+
+.gameSection {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center; /* Center horizontally/vertically */
+  flex: 1;
+  position: relative;
+  padding-bottom: 60px; /* Offset for header/footer balance */
+}
+
+.progressText {
+  color: #eab308;
+  font-weight: 600;
+  margin-top: 8px;
+}
+
+.cardsContainer {
+  display: flex;
+  justify-content: center;
+  align-items: center; 
+  width: 100%;
+  flex: 1;
+  position: relative;
+}
+
+.deckStack {
+  position: relative;
+  width: 100%;
+  height: 120px;
+  perspective: 1000px;
+  display: flex;
+  justify-content: center;
+  transform: translateY(-80px); /* Lift the entire fan into the visual center */
+}
+
+.fanCard {
+  position: absolute;
+  top: 0; 
+  left: 50%;
+  margin-left: -35px;
+  width: 70px;
+  height: 105px;
+  cursor: pointer;
+  transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+  transform-origin: center 250px; /* Origin moved for better radial distribution */
+  user-select: none;
+}
+
+.fanCard:hover {
+  filter: brightness(1.2);
+  z-index: 100 !important;
+}
+
+.fanCardImg {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 6px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+  transition: transform 0.3s;
+}
+
+.fanCard.selected .fanCardImg {
+  transform: translateY(-20px) scale(1.1);
+  box-shadow: 0 0 20px 5px rgba(167, 139, 250, 0.8);
+  filter: brightness(1.3);
+}
+
+.fanCard.dimmed {
+  opacity: 0.3;
+  filter: grayscale(0.5);
+  pointer-events: none;
+}
+
+/* Opening Reveal Overlay */
+.revealOverlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.8);
+  z-index: 200;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  animation: fadeIn 0.4s ease forwards;
+}
+
+.revealSequence {
+  display: flex;
+  gap: 12px;
+  perspective: 1500px;
+}
+
+.revealingCard {
+  width: 90px; /* Reduced for safety within 315px frame */
+  height: 135px; 
+  position: relative;
+  transform-style: preserve-3d;
+  animation: revealCardAnim 1.2s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+@keyframes revealCardAnim {
+  0% { transform: scale(0.5) translateZ(-500px) rotateY(0deg); opacity: 0; }
+  40% { transform: scale(1.2) translateZ(100px) rotateY(180deg); opacity: 1; }
+  60% { transform: scale(1.2) translateZ(100px) rotateY(180deg); filter: brightness(2); }
+  100% { transform: scale(1) translateZ(0) rotateY(180deg); opacity: 1; }
+}
+
+.revealCardFront, .revealCardBack {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  border-radius: 8px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+}
+
+.revealCardBack {
+  background: #1e1e60;
+  border: 2px solid #a78bfa;
+}
+
+.revealCardFront {
+  transform: rotateY(180deg);
+  background: #fff;
+  overflow: hidden;
+}
+
+.flashEffect {
+  position: absolute;
+  inset: -50%;
+  background: radial-gradient(circle, white 0%, transparent 70%);
+  opacity: 0;
+  z-index: 210;
+  pointer-events: none;
+  animation: flashStrike 0.8s ease-out forwards;
+  animation-delay: 0.5s;
+}
+
+@keyframes flashStrike {
+  0% { opacity: 0; transform: scale(0.5); }
+  20% { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: scale(2); }
+}
+
+.resultContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.cardRow {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  width: 100%;
+  perspective: 1000px;
+}
+
+.resultCardWrapper {
+  flex: 0 0 90px; /* Accurate fit for 315px screen */
+  aspect-ratio: 2/3.2;
+  animation: cardReveal 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+  opacity: 0;
+  margin: 0 -2px; /* Minimal overlap to stay within bounds */
+  z-index: 1;
+}
+
+.resultCardWrapper:nth-child(2) {
+  z-index: 2;
+  transform: translateY(-10px); /* Lift middle card for focus */
+}
+
+.resultCardWrapper:nth-child(1) { animation-delay: 0.2s; }
+.resultCardWrapper:nth-child(2) { animation-delay: 0.4s; }
+.resultCardWrapper:nth-child(3) { animation-delay: 0.6s; }
+
+@keyframes cardReveal {
+  from { opacity: 0; transform: translateY(50px) rotateY(90deg); }
+  to { opacity: 1; transform: translateY(0) rotateY(0deg); }
+}
+
+.cardImg {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 6px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+}
+
+.interpretations {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  animation: fadeIn 0.5s ease;
+  overflow-y: auto;
+  flex: 1;
+  padding-right: 4px;
+}
+
+.interpretations::-webkit-scrollbar {
+  width: 4px;
+}
+
+.interpretations::-webkit-scrollbar-thumb {
+  background: rgba(167, 139, 250, 0.4);
+  border-radius: 4px;
+}
+
+.cardWrapper {
+  aspect-ratio: 2 / 3.2;
+  perspective: 1000px;
+  cursor: pointer;
+}
+
+.cardInner {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transition: transform 0.6s;
+  transform-style: preserve-3d;
+}
+
+.cardWrapper.flipped .cardInner {
+  transform: rotateY(180deg);
+}
+
+.flashing .cardInner::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(255,255,255,1);
+  border-radius: 8px;
+  z-index: 10;
+  animation: glowStrike 0.8s ease-out forwards;
+}
+
+@keyframes glowStrike {
+  0% { opacity: 0; transform: scale(1); }
+  30% { opacity: 1; box-shadow: 0 0 20px 10px rgba(255, 255, 255, 0.8); transform: scale(1.1); }
+  100% { opacity: 0; transform: scale(1); }
+}
+
+.cardFront, .cardBack {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.cardFront {
+  background: linear-gradient(135deg, #1e1e60 0%, #3b1e60 100%);
+  border: 2px solid rgba(255, 215, 0, 0.4);
+}
+
+.cardPattern {
+  font-size: 24px;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.cardBack {
+  background: linear-gradient(135deg, #eee 0%, #ccc 100%);
+  color: #1a1a1a;
+  transform: rotateY(180deg);
+  border: 2px solid #fff;
+  padding: 8px;
+  text-align: center;
+}
+
+.cardNumber {
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 8px;
+  color: #555;
+}
+
+.cardName {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.interpretations {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.interpTitle {
+  font-size: 18px;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 8px;
+  color: #fff;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+}
+
+.interpItem {
+  background: rgba(30,30,30,0.6);
+  backdrop-filter: blur(10px);
+  border-left: 4px solid #7c3aed;
+  border-radius: 4px 8px 8px 4px;
+  padding: 16px;
+}
+
+.interpHeader {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.interpLabel {
+  background: rgba(124, 58, 237, 0.2);
+  color: #a78bfa;
+  font-size: 11px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-weight: 600;
+}
+
+.interpCardName {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.interpText {
+  font-size: 14px;
+  color: var(--xhs-text-secondary);
+  line-height: 1.6;
+}

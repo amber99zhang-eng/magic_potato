@@ -1,0 +1,77 @@
+.header {
+  display: flex;
+  align-items: center;
+  padding: 10px 12px;
+  flex-shrink: 0;
+  gap: 10px;
+  background: var(--xhs-bg);
+}
+
+.backBtn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  color: var(--xhs-text-primary);
+}
+
+.authorInfo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+}
+
+.authorAvatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--xhs-surface);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+}
+
+.authorMeta {
+  display: flex;
+  flex-direction: column;
+}
+
+.authorNameDetail {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--xhs-text-primary);
+}
+
+.authorSub {
+  font-size: 11px;
+  color: var(--xhs-text-muted);
+}
+
+.followBtn {
+  padding: 4px 14px;
+  border: 1px solid var(--xhs-red);
+  border-radius: 14px;
+  background: none;
+  color: var(--xhs-red);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.followBtn:active {
+  background: var(--xhs-red);
+  color: #fff;
+}
+
+.shareBtn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+  color: var(--xhs-text-muted);
+}

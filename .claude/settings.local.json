@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(git ls-tree:*)",
+      "Bash(git -C /Users/dylan/Desktop/work/magic_potato log --oneline -5)",
+      "Bash(git -C /Users/dylan/Desktop/work/magic_potato remote -v)",
+      "mcp__sequential-thinking__sequentialthinking",
+      "Bash(npx:*)",
+      "Bash(printf 'n\\\\ny\\\\n')",
+      "Bash(yes)"
+    ]
+  }
+}

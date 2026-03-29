@@ -1,0 +1,98 @@
+:root {
+  /* Dark Theme - XHS Style */
+  --xhs-red: #ff2442;
+  --xhs-red-light: #ff6b81;
+  --xhs-bg: #1a1a1a;
+  --xhs-card-bg: #262626;
+  --xhs-surface: #333333;
+  --xhs-text-primary: #ffffff;
+  --xhs-text-secondary: #cccccc;
+  --xhs-text-muted: #999999;
+  --xhs-text-dim: #666666;
+  --xhs-border: #333333;
+
+  /* Magic Potato Theme */
+  --magic-purple: #7c3aed;
+  --magic-purple-light: #a78bfa;
+  --magic-pink: #ec4899;
+  --magic-gradient: linear-gradient(135deg, #7c3aed, #ec4899);
+  --magic-glow: 0 0 20px rgba(124, 58, 237, 0.3);
+
+  /* Desktop Background */
+  --desktop-bg: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  height: 100%;
+}
+
+body {
+  height: 100%;
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB',
+    'Microsoft YaHei', 'Helvetica Neue', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow: hidden;
+  -tw-bg-opacity: 1;
+  background-color: rgb(240 232 217 / var(--tw-bg-opacity, 1));
+}
+
+/* Desktop container */
+.desktop-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  position: relative;
+}
+
+/* Animated background decoration */
+.desktop-container::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background:
+    radial-gradient(circle at 30% 40%, rgba(124, 58, 237, 0.15) 0%, transparent 50%),
+    radial-gradient(circle at 70% 60%, rgba(236, 72, 153, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 50% 80%, rgba(59, 130, 246, 0.08) 0%, transparent 40%);
+  animation: bgFloat 20s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes bgFloat {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  33% { transform: translate(2%, -1%) rotate(1deg); }
+  66% { transform: translate(-1%, 1%) rotate(-1deg); }
+}
+
+/* Mobile responsive */
+@media (max-width: 480px) {
+  body {
+    background: var(--xhs-bg);
+    overflow: auto;
+  }
+
+  .desktop-container {
+    min-height: auto;
+    align-items: flex-start;
+  }
+
+  .desktop-container::before {
+    display: none;
+  }
+}
+
+/* Hide scrollbar globally */
+::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+}

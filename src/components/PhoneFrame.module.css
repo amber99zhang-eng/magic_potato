@@ -1,0 +1,234 @@
+.wrapper {
+  position: relative;
+  z-index: 1;
+}
+
+.phone {
+  position: relative;
+  width: 393px;
+  height: 852px;
+  background: linear-gradient(145deg, #2a2a2a, #1a1a1a);
+  border-radius: 55px;
+  padding: 11px;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.1),
+    0 0 0 2px #333,
+    0 0 0 3px #1a1a1a,
+    0 30px 60px rgba(0, 0, 0, 0.5),
+    0 10px 20px rgba(0, 0, 0, 0.3),
+    0 0 80px rgba(124, 58, 237, 0.06);
+}
+
+/* Physical buttons */
+.silentSwitch {
+  position: absolute;
+  left: -3px;
+  top: 180px;
+  width: 3px;
+  height: 28px;
+  background: linear-gradient(180deg, #444, #333);
+  border-radius: 3px 0 0 3px;
+}
+
+.volumeUp {
+  position: absolute;
+  left: -3px;
+  top: 230px;
+  width: 3px;
+  height: 52px;
+  background: linear-gradient(180deg, #444, #333);
+  border-radius: 3px 0 0 3px;
+}
+
+.volumeDown {
+  position: absolute;
+  left: -3px;
+  top: 292px;
+  width: 3px;
+  height: 52px;
+  background: linear-gradient(180deg, #444, #333);
+  border-radius: 3px 0 0 3px;
+}
+
+.powerButton {
+  position: absolute;
+  right: -3px;
+  top: 260px;
+  width: 3px;
+  height: 80px;
+  background: linear-gradient(180deg, #444, #333);
+  border-radius: 0 3px 3px 0;
+}
+
+/* Screen */
+.screen {
+  width: 100%;
+  height: 100%;
+  background: #fff;
+  border-radius: 45px;
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Dynamic Island */
+.dynamicIsland {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 126px;
+  height: 37px;
+  background: #000;
+  border-radius: 20px;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 16px;
+}
+
+.camera {
+  width: 12px;
+  height: 12px;
+  background: radial-gradient(circle at 40% 40%, #1a3a5c, #0a1a2c);
+  border-radius: 50%;
+  box-shadow: inset 0 0 3px rgba(0, 0, 0, 0.8), 0 0 2px rgba(20, 80, 140, 0.3);
+}
+
+/* Status Bar */
+.statusBar {
+  height: 54px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding: 0 28px 6px;
+  flex-shrink: 0;
+  background: #fff;
+  z-index: 50;
+}
+
+.statusLeft {
+  display: flex;
+  align-items: center;
+}
+
+.time {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  color: #000;
+}
+
+.statusRight {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #000;
+}
+
+.statusIcon {
+  width: 16px;
+  height: 12px;
+}
+
+.battery {
+  display: flex;
+  align-items: center;
+  gap: 1px;
+}
+
+.batteryBody {
+  width: 24px;
+  height: 12px;
+  border: 1.5px solid #000;
+  border-radius: 3px;
+  padding: 1.5px;
+}
+
+.batteryLevel {
+  width: 100%;
+  height: 100%;
+  background: #000;
+  border-radius: 1px;
+}
+
+.batteryTip {
+  width: 2px;
+  height: 5px;
+  background: #000;
+  border-radius: 0 1px 1px 0;
+}
+
+/* Content area */
+.content {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Home Indicator */
+.homeIndicator {
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: #fff;
+}
+
+.homeBar {
+  width: 134px;
+  height: 5px;
+  background: #000;
+  border-radius: 100px;
+  opacity: 0.2;
+}
+
+/* Responsive scaling */
+@media (max-height: 920px) {
+  .wrapper {
+    transform: scale(0.85);
+  }
+}
+
+@media (max-height: 760px) {
+  .wrapper {
+    transform: scale(0.72);
+  }
+}
+
+/* On mobile: no frame, just content */
+@media (max-width: 480px) {
+  .phone {
+    width: 100vw;
+    height: 100vh;
+    border-radius: 0;
+    padding: 0;
+    box-shadow: none;
+    background: #fff;
+  }
+
+  .screen {
+    border-radius: 0;
+  }
+
+  .silentSwitch,
+  .volumeUp,
+  .volumeDown,
+  .powerButton,
+  .dynamicIsland {
+    display: none;
+  }
+
+  .statusBar {
+    height: 44px;
+    padding: 0 16px 4px;
+  }
+
+  .homeIndicator {
+    height: 20px;
+  }
+}
